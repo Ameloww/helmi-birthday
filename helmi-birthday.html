@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Helmi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof window.tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f6efe9;
+      --paper: #fcf8f4;
+      --ink: #2b211e;
+      --muted: #6f5d57;
+      --accent: #8c3b3b;
+      --accent-soft: #ead6d2;
+      --gold: #b8956a;
+      --border: rgba(43, 33, 30, 0.12);
+      --shadow: 0 20px 50px rgba(43, 33, 30, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, #efe0d6 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, #e7d5cf 0%, transparent 50%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .leaves {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .leaf {
+      position: absolute;
+      top: -12vh;
+      width: 11px;
+      height: 15px;
+      border-radius: 70% 30% 70% 30%;
+      background: rgba(140, 59, 59, 0.18);
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.78; }
+      85% { opacity: 0.78; }
+      100% { transform: translateY(112vh) rotate(360deg) translateX(-42px); opacity: 0; }
+    }
+
+    .pfp-portrait {
+      object-fit: cover;
+      object-position: 50% 24%;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(390px, 90vw);
+      height: 248px;
+      background: linear-gradient(160deg, #ead7cf, #dcc0b5);
+      border-radius: 18px;
+      border: 1px solid rgba(140, 59, 59, 0.2);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover { transform: translateY(-4px); }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(180deg, #e5cec4, #d6b6aa);
+      border-radius: 18px;
+      z-index: 2;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #9d4545, #7e3333);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .envelope.open .flap { transform: rotateX(175deg); z-index: 1; }
+
+    .seal {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #b85656, #6e2929);
+      color: #fff6f2;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      border: 2px solid rgba(255, 236, 226, 0.65);
+      box-shadow: 0 10px 22px rgba(78, 22, 22, 0.32);
+    }
+
+    .letter-header-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(140, 59, 59, 0.06), rgba(184, 149, 106, 0.14));
+      border: 1px solid rgba(140, 59, 59, 0.16);
+    }
+
+    .letter-pfp-76 {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      box-shadow: 0 8px 20px rgba(43, 33, 30, 0.12);
+    }
+
+    .letter-body {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    .letter-body p {
+      margin-bottom: 1.15em;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 600px) {
+      .letter-body {
+        font-size: 0.9rem;
+        line-height: 1.75;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="leaves" id="leaves" aria-hidden="true"></div>
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#f6efe9]/85 border-b border-[#2b211e]/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img data-pfp alt="Helmi profile picture" class="pfp-portrait w-7 h-7 rounded-full border border-[#b8956a] bg-[#ead6d2] shrink-0" />
+        <span class="font-serif italic text-lg sm:text-xl text-[#2b211e] truncate">For Helmi</span>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="playPauseBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#8c3b3b] text-[#fcf8f4] text-xs sm:text-sm font-medium hover:bg-[#732f2f] transition cursor-pointer">
+          ▶ Play Song
+        </button>
+        <button id="uploadAudioBtn" type="button" class="px-3 py-1.5 rounded-full border border-[#2b211e]/15 bg-[#fcf8f4] text-xs text-[#2b211e] hover:bg-[#ead6d2] transition cursor-pointer">
+          MP3
+        </button>
+        <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+        <a id="spotifyLink" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-[#2b211e]/15 bg-[#fcf8f4] text-xs font-medium text-[#8c3b3b] hover:bg-[#ead6d2] transition">
+          Spotify ↗
+        </a>
+        <a id="youtubeLink" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-[#2b211e]/15 bg-[#fcf8f4] text-xs font-medium text-[#2b211e] hover:bg-[#ead6d2] transition">
+          YouTube ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="envelopeGate" class="relative z-10 min-h-[calc(100vh-64px)] flex flex-col items-center justify-center px-4 py-12 text-center">
+    <div class="mb-4">
+      <img data-pfp alt="Helmi portrait PFP" class="pfp-portrait w-20 h-20 rounded-full border-2 border-[#b8956a] shadow-md bg-[#fcf8f4] mx-auto" />
+      <button id="pfpPickerBtn" type="button" class="mt-2 px-3 py-1 rounded-full border border-[#2b211e]/15 bg-[#fcf8f4] text-[11px] text-[#6f5d57] hover:text-[#2b211e] transition cursor-pointer">
+        Preview PFP
+      </button>
+      <input id="pfpFileInput" type="file" accept="image/*" class="hidden" />
+    </div>
+
+    <p class="text-xs uppercase tracking-[0.26em] text-[#6f5d57] mb-2">💐 Birthday Edition</p>
+    <h1 class="font-serif text-4xl sm:text-6xl text-[#2b211e] mb-7">Happy Birthday, Helmi</h1>
+
+    <div class="envelope" id="envelopeTrigger" role="button" tabindex="0" aria-label="Open birthday letter">
+      <div class="flap"></div>
+      <div class="seal">💐</div>
+      <div class="relative z-10 h-full flex flex-col justify-end items-center pb-6 pointer-events-none">
+        <span class="font-serif italic text-2xl text-[#3a2420]">Tap to open</span>
+      </div>
+    </div>
+
+    <p class="text-xs text-[#6f5d57] mt-6">
+      Soft chime fallback included — upload an MP3 or open Spotify/YouTube for full audio.
+    </p>
+  </section>
+
+  <main id="letterContent" class="relative z-10 hidden max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-12">
+    <section class="rounded-3xl bg-[#fcf8f4] border border-[#2b211e]/12 p-5 sm:p-6 shadow-md space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#8c3b3b] font-semibold">Now Playing</p>
+          <h2 class="font-serif text-2xl text-[#2b211e]">Ku Terima Bahagiamu — Jazmy Juma</h2>
+          <p id="audioStatus" class="text-xs text-[#6f5d57]">
+            Streaming platforms cannot be hotlinked directly into HTML5 &lt;audio&gt;; chime fallback is ready.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="volumeSlider" class="text-xs text-[#6f5d57]">Vol</label>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.55" class="w-24 accent-[#8c3b3b] cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <input id="songLinkInput" type="url" placeholder="Optional: paste direct MP3/audio URL" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-full border border-[#2b211e]/15 bg-[#f6efe9] text-xs text-[#2b211e]" />
+        <button id="applySongLinkBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#ead6d2] text-xs font-medium text-[#2b211e] hover:bg-[#dfc3bd] transition cursor-pointer">
+          Use Link
+        </button>
+      </div>
+    </section>
+
+    <article class="rounded-[2rem] bg-[#fcf8f4] border border-[#2b211e]/12 px-6 sm:px-12 py-10 sm:py-12 shadow-xl">
+      <header class="letter-header-card flex-wrap mb-8">
+        <img data-pfp alt="Helmi badge" class="pfp-portrait letter-pfp-76" />
+        <div class="min-w-0 flex-1">
+          <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-[#8c3b3b] bg-[#fcf8f4] border border-[#8c3b3b]/25 px-3 py-1 rounded-full mb-2 font-semibold">
+            Birthday Wishes · From Afar
+          </span>
+          <h1 class="font-serif text-3xl sm:text-5xl leading-tight text-[#2b211e] font-medium">
+            Happy <em class="italic text-[#8c3b3b]">Birthday</em>, Helmi
+          </h1>
+          <p class="text-xs text-[#6f5d57] mt-1">From Ameloww</p>
+        </div>
+      </header>
+
+      <div class="letter-body">
+        <p>Dear Helmi,
+
+Happy birthday,
+May all your wishes come true 🍀.</p>
+
+        <p>This is the first birthday of yours i've ever gotten to celebrate, and even from afar i wanted to mark it properly. sbnrnya, nak kasi hadiah but idk how i can get to u without exposing me. cari surprise delivery, but i dont even know ur address. i won't pretend i didn't hope the surprise would reach you easily, mostly because i just wanted to see you smile today. i just wanna keep myself anonymous sbb neither i nor u are ready. tot of a bouquet of flowers sbb ik u had lilies.</p>
+
+        <p>i hate this feeling actually, idk y i fall for u after years bahagia hidup sendiri. it's kinda stress me out tbh. everyday, i used to live thinking abt my life but now u drop by my thought all the time. "am i disturbing him?", "am i pressuring him?", "i think he like someone else.", "i think he hates me, and just being nice sbb tu he replied." . and the most repeated tot is, "shud i stop liking him". but ya Allah, wallahi, i cant. i tried so many ways, but i cannot unlike u. even after seeks for God's guide pun, everything's guides towards u. ya Allah sumpah stres. but God knows best. dah jadi confession letter dah.</p>
+
+        <p>supposed to be a birthday wishes 💐; just take the wish, eat something good, and have a genuinely warm year ahead. i'd still love to hear how your day went.</p>
+
+        <p>i wish u all the best in your life and May Allah shower u with His love and protection and barakah. keep shining bright and dont ever lose the sparkles in your eyes ✨🧸.</p>
+
+        <p>Again, Happy Birthday, Helmi 🎉</p>
+      </div>
+    </article>
+
+    <section class="space-y-4">
+      <div class="text-center">
+        <p class="text-xs uppercase tracking-[0.24em] text-[#8c3b3b] font-semibold">Snapshots</p>
+        <h2 class="font-serif text-3xl text-[#2b211e]">Court Moments</h2>
+        <p class="text-xs text-[#6f5d57]">Place <code>301684.jpg</code>, <code>301685.jpg</code>, and <code>301683.jpg</code> beside <code>index.html</code> when hosting.</p>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+    </section>
+
+    <footer class="text-center pt-2 space-y-3">
+      <button id="replayEnvelopeBtn" type="button" class="px-5 py-2 rounded-full border border-[#2b211e]/15 bg-[#fcf8f4] text-xs font-medium text-[#2b211e] hover:bg-[#ead6d2] transition cursor-pointer">
+        Fold &amp; Replay Envelope
+      </button>
+      <p class="text-xs text-[#6f5d57]">Free to host on GitHub Pages or Netlify Drop.</p>
+    </footer>
+  </main>
+
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-[#2b211e]/85 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-3xl w-full rounded-3xl bg-[#fcf8f4] p-4 shadow-2xl">
+      <button id="closeLightboxBtn" type="button" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-[#f6efe9] text-[#2b211e] font-medium cursor-pointer">✕</button>
+      <img id="lightboxImg" alt="" class="w-full max-h-[72vh] object-contain rounded-2xl bg-[#f6efe9]" />
+      <p id="lightboxCaption" class="font-serif italic text-center text-xl text-[#2b211e] mt-3"></p>
+    </div>
+  </div>
+
+  <audio id="audioElement" loop preload="metadata"></audio>
+
+  <script>
+    const CONFIG = {
+      pfpSrc: './301684.jpg',
+      song: 'Ku Terima Bahagiamu — Jazmy Juma',
+      photos: [
+        { src: './301685.jpg', caption: '301685.jpg' },
+        { src: './301683.jpg', caption: '301683.jpg' },
+      ],
+    };
+
+    const makeFallback = (label) =>
+      'data:image/svg+xml;charset=UTF-8,' +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+          <rect width="600" height="750" fill="#f6efe9"/>
+          <circle cx="300" cy="290" r="105" fill="#ead6d2"/>
+          <path d="M135 610c0-92 74-160 165-160s165 68 165 160" fill="#ead6d2"/>
+          <text x="300" y="695" text-anchor="middle" fill="#8c3b3b" font-family="sans-serif" font-size="22">${label}</text>
+        </svg>`
+      );
+
+    // Floating leaves
+    const leavesEl = document.getElementById('leaves');
+    for (let i = 0; i < 14; i++) {
+      const leaf = document.createElement('span');
+      leaf.className = 'leaf';
+      leaf.style.left = `${Math.random() * 100}%`;
+      leaf.style.animationDuration = `${9 + Math.random() * 8}s`;
+      leaf.style.animationDelay = `${-Math.random() * 12}s`;
+      leavesEl.appendChild(leaf);
+    }
+
+    // PFP setup & local preview
+    const applyPfp = (src) => {
+      document.querySelectorAll('[data-pfp]').forEach((img) => {
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = makeFallback('301684.jpg');
+        };
+        img.src = src;
+      });
+    };
+    applyPfp(CONFIG.pfpSrc);
+
+    const pfpFileInput = document.getElementById('pfpFileInput');
+    document.getElementById('pfpPickerBtn').addEventListener('click', () => pfpFileInput.click());
+    pfpFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) applyPfp(URL.createObjectURL(file));
+    });
+
+    // Envelope toggle
+    const envelopeGate = document.getElementById('envelopeGate');
+    const envelopeTrigger = document.getElementById('envelopeTrigger');
+    const letterContent = document.getElementById('letterContent');
+
+    const openEnvelope = () => {
+      envelopeTrigger.classList.add('open');
+      setTimeout(() => {
+        envelopeGate.classList.add('hidden');
+        letterContent.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 520);
+    };
+
+    envelopeTrigger.addEventListener('click', openEnvelope);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    document.getElementById('replayEnvelopeBtn').addEventListener('click', () => {
+      letterContent.classList.add('hidden');
+      envelopeGate.classList.remove('hidden');
+      envelopeTrigger.classList.remove('open');
+    });
+
+    // Gallery & Lightbox
+    const galleryGrid = document.getElementById('galleryGrid');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    CONFIG.photos.forEach((photo) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'text-left rounded-2xl bg-[#fcf8f4] border border-[#2b211e]/12 p-3 shadow-sm hover:shadow-md transition cursor-pointer';
+      const img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = photo.caption;
+      img.className = 'w-full aspect-[4/5] object-cover rounded-xl bg-[#f6efe9]';
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = makeFallback(photo.caption);
+      };
+      const cap = document.createElement('p');
+      cap.className = 'font-serif italic text-lg text-[#2b211e] mt-2 px-1';
+      cap.textContent = photo.caption;
+      card.append(img, cap);
+      card.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = photo.caption;
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      });
+      galleryGrid.appendChild(card);
+    });
+
+    const closeLightbox = () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    };
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Music player
+    const q = encodeURIComponent(CONFIG.song);
+    document.getElementById('spotifyLink').href = `https://open.spotify.com/search/${q}`;
+    document.getElementById('youtubeLink').href = `https://www.youtube.com/results?search_query=${q}`;
+
+    const audio = document.getElementById('audioElement');
+    const playBtn = document.getElementById('playPauseBtn');
+    const audioStatus = document.getElementById('audioStatus');
+    const volumeSlider = document.getElementById('volumeSlider');
+    let useChime = true;
+    let chimeTimer = null;
+    let audioCtx = null;
+    let isPlaying = false;
+
+    const chimeNote = () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      const notes = [261.63, 329.63, 392.0, 493.88];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+      const vol = Number(volumeSlider.value) * 0.08;
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), audioCtx.currentTime + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.85);
+    };
+
+    const stopMusic = () => {
+      audio.pause();
+      clearInterval(chimeTimer);
+      chimeTimer = null;
+      isPlaying = false;
+      playBtn.textContent = '▶ Play Song';
+      audioStatus.textContent = 'Paused.';
+    };
+
+    const startMusic = async () => {
+      audio.volume = Number(volumeSlider.value);
+      if (!useChime && audio.src) {
+        try {
+          await audio.play();
+          isPlaying = true;
+          playBtn.textContent = '❚❚ Pause';
+          audioStatus.textContent = 'Playing custom audio.';
+          return;
+        } catch {
+          useChime = true;
+        }
+      }
+      chimeNote();
+      chimeTimer = setInterval(chimeNote, 1900);
+      isPlaying = true;
+      playBtn.textContent = '❚❚ Pause';
+      audioStatus.textContent = 'Playing ambient chime fallback.';
+    };
+
+    playBtn.addEventListener('click', () => (isPlaying ? stopMusic() : startMusic()));
+    volumeSlider.addEventListener('input', () => {
+      audio.volume = Number(volumeSlider.value);
+    });
+
+    const audioFileInput = document.getElementById('audioFileInput');
+    document.getElementById('uploadAudioBtn').addEventListener('click', () => audioFileInput.click());
+    audioFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      stopMusic();
+      audio.src = URL.createObjectURL(file);
+      useChime = false;
+      startMusic();
+    });
+
+    document.getElementById('applySongLinkBtn').addEventListener('click', () => {
+      const url = document.getElementById('songLinkInput').value.trim();
+      if (!url) return;
+      stopMusic();
+      audio.src = url;
+      useChime = false;
+      startMusic();
+    });
+  </script>
+</body>
+</html>
