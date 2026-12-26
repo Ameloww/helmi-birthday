@@ -35,7 +35,7 @@
       --shadow: 0 20px 50px rgba(43, 33, 30, 0.12);
     }
 
-- { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -289,7 +289,6 @@ May all your wishes come true 🍀.</p>
       <div class="text-center">
         <p class="text-xs uppercase tracking-[0.24em] text-[#8c3b3b] font-semibold">Snapshots</p>
         <h2 class="font-serif text-3xl text-[#2b211e]">Court Moments</h2>
-        <p class="text-xs text-[#6f5d57]">Place <code>301684.jpeg</code>, <code>301685.jpeg</code>, and <code>301683.jpeg</code> beside <code>index.html</code> when hosting.</p>
       </div>
       <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
     </section>
@@ -447,9 +446,13 @@ May all your wishes come true 🍀.</p>
       audio.src = CONFIG.audioSrc;
       useChime = false;
       audioStatus.textContent = 'Ready · Ku Terima Bahagiamu - Jazmy Juma.mp3';
+      audio.addEventListener('canplay', () => {
+        useChime = false;
+        audioStatus.textContent = 'Loaded · Ku Terima Bahagiamu - Jazmy Juma.mp3';
+      });
       audio.addEventListener('error', () => {
         useChime = true;
-        audioStatus.textContent = 'MP3 not found yet — ambient chime fallback ready.';
+        audioStatus.textContent = `MP3 error (${audio.error?.code || 'load'}) — chime fallback ready.`;
       });
     }
 
