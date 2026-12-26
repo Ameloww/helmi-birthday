@@ -258,7 +258,7 @@
         <img data-pfp alt="Helmi badge" class="pfp-portrait letter-pfp-76" />
         <div class="min-w-0 flex-1">
           <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-[#8c3b3b] bg-[#fcf8f4] border border-[#8c3b3b]/25 px-3 py-1 rounded-full mb-2 font-semibold">
-            Birthday Wishes · From Afar
+            Birthday Wishes · From Ameloww
           </span>
           <h1 class="font-serif text-3xl sm:text-5xl leading-tight text-[#2b211e] font-medium">
             Happy <em class="italic text-[#8c3b3b]">Birthday</em>, Helmi
@@ -277,9 +277,9 @@ May all your wishes come true 🍀.</p>
 
         <p>i hate this feeling actually, idk y i fall for u after years bahagia hidup sendiri. it's kinda stress me out tbh. everyday, i used to live thinking abt my life but now u drop by my thought all the time. "am i disturbing him?", "am i pressuring him?", "i think he like someone else.", "i think he hates me, and just being nice sbb tu he replied." . and the most repeated tot is, "shud i stop liking him". but ya Allah, wallahi, i cant. i tried so many ways, but i cannot unlike u. even after seeks for God's guide pun, everything's guides towards u. ya Allah sumpah stres. but God knows best. dah jadi confession letter dah.</p>
 
-        <p>supposed to be a birthday wishes 💐; just take the wish, eat something good, and have a genuinely warm year ahead. i'd still love to hear how your day went.</p>
+        <p>supposed to be a birthday wishes 💐; take the wish, eat something good, and have a genuinely warm year ahead. i'd still love to hear how your day went.</p>
 
-        <p>i wish u all the best in your life and May Allah shower u with His love and protection and barakah. keep shining bright and dont ever lose the sparkles in your eyes ✨🧸.</p>
+        <p>i wish u all the best in your life and May Allah shower u with His love and protection and barakah. Keep shining bright and dont ever lose the sparkles in your eyes ✨🧸.</p>
 
         <p>Again, Happy Birthday, Helmi 🎉</p>
       </div>
@@ -289,7 +289,7 @@ May all your wishes come true 🍀.</p>
       <div class="text-center">
         <p class="text-xs uppercase tracking-[0.24em] text-[#8c3b3b] font-semibold">Snapshots</p>
         <h2 class="font-serif text-3xl text-[#2b211e]">Court Moments</h2>
-        <p class="text-xs text-[#6f5d57]">Place <code>301684.jpg</code>, <code>301685.jpg</code>, and <code>301683.jpg</code> beside <code>index.html</code> when hosting.</p>
+        <p class="text-xs text-[#6f5d57]">Place <code>301684.jpeg</code>, <code>301685.jpeg</code>, and <code>301683.jpeg</code> beside <code>index.html</code> when hosting.</p>
       </div>
       <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
     </section>
@@ -314,11 +314,12 @@ May all your wishes come true 🍀.</p>
 
   <script>
     const CONFIG = {
-      pfpSrc: './301684.jpg',
+      pfpSrc: './301684.jpeg',
       song: 'Ku Terima Bahagiamu — Jazmy Juma',
+      audioSrc: './Ku%20Terima%20Bahagiamu%20-%20Jazmy%20Juma.mp3',
       photos: [
-        { src: './301685.jpg', caption: '301685.jpg' },
-        { src: './301683.jpg', caption: '301683.jpg' },
+        { src: './301685.jpeg', caption: '301685.jpeg' },
+        { src: './301683.jpeg', caption: '301683.jpeg' },
       ],
     };
 
@@ -349,7 +350,7 @@ May all your wishes come true 🍀.</p>
       document.querySelectorAll('[data-pfp]').forEach((img) => {
         img.onerror = () => {
           img.onerror = null;
-          img.src = makeFallback('301684.jpg');
+          img.src = makeFallback('301684.jpeg');
         };
         img.src = src;
       });
@@ -445,47 +446,17 @@ May all your wishes come true 🍀.</p>
     let audioCtx = null;
     let isPlaying = false;
 
+    if (CONFIG.audioSrc) {
+      audio.src = CONFIG.audioSrc;
+      useChime = false;
+      audioStatus.textContent = 'Ready · Ku Terima Bahagiamu - Jazmy Juma.mp3';
+      audio.addEventListener('error', () => {
+        useChime = true;
+        audioStatus.textContent = 'MP3 not found yet — ambient chime fallback ready.';
+      });
+    }
+
     const chimeNote = () => {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      const notes = [261.63, 329.63, 392.0, 493.88];
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
-      const vol = Number(volumeSlider.value) * 0.08;
-      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), audioCtx.currentTime + 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.85);
-    };
-
-    const stopMusic = () => {
-      audio.pause();
-      clearInterval(chimeTimer);
-      chimeTimer = null;
-      isPlaying = false;
-      playBtn.textContent = '▶ Play Song';
-      audioStatus.textContent = 'Paused.';
-    };
-
-    const startMusic = async () => {
-      audio.volume = Number(volumeSlider.value);
-      if (!useChime && audio.src) {
-        try {
-          await audio.play();
-          isPlaying = true;
-          playBtn.textContent = '❚❚ Pause';
-          audioStatus.textContent = 'Playing custom audio.';
-          return;
-        } catch {
-          useChime = true;
-        }
-      }
       chimeNote();
       chimeTimer = setInterval(chimeNote, 1900);
       isPlaying = true;
