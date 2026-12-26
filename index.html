@@ -35,7 +35,7 @@
       --shadow: 0 20px 50px rgba(43, 33, 30, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -258,12 +258,12 @@
         <img data-pfp alt="Helmi badge" class="pfp-portrait letter-pfp-76" />
         <div class="min-w-0 flex-1">
           <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-[#8c3b3b] bg-[#fcf8f4] border border-[#8c3b3b]/25 px-3 py-1 rounded-full mb-2 font-semibold">
-            Birthday Wishes · From Ameloww
+            Birthday Wishes · From Afar
           </span>
           <h1 class="font-serif text-3xl sm:text-5xl leading-tight text-[#2b211e] font-medium">
             Happy <em class="italic text-[#8c3b3b]">Birthday</em>, Helmi
           </h1>
-          <p class="text-xs text-[#6f5d57] mt-1">From Ameloww</p>
+          <p class="text-xs text-[#6f5d57] mt-1">From afar, with care</p>
         </div>
       </header>
 
@@ -277,9 +277,9 @@ May all your wishes come true 🍀.</p>
 
         <p>i hate this feeling actually, idk y i fall for u after years bahagia hidup sendiri. it's kinda stress me out tbh. everyday, i used to live thinking abt my life but now u drop by my thought all the time. "am i disturbing him?", "am i pressuring him?", "i think he like someone else.", "i think he hates me, and just being nice sbb tu he replied." . and the most repeated tot is, "shud i stop liking him". but ya Allah, wallahi, i cant. i tried so many ways, but i cannot unlike u. even after seeks for God's guide pun, everything's guides towards u. ya Allah sumpah stres. but God knows best. dah jadi confession letter dah.</p>
 
-        <p>supposed to be a birthday wishes 💐; take the wish, eat something good, and have a genuinely warm year ahead. i'd still love to hear how your day went.</p>
+        <p>supposed to be a birthday wishes 💐; just take the wish, eat something good, and have a genuinely warm year ahead. i'd still love to hear how your day went.</p>
 
-        <p>i wish u all the best in your life and May Allah shower u with His love and protection and barakah. Keep shining bright and dont ever lose the sparkles in your eyes ✨🧸.</p>
+        <p>i wish u all the best in your life and May Allah shower u with His love and protection and barakah. keep shining bright and dont ever lose the sparkles in your eyes ✨🧸.</p>
 
         <p>Again, Happy Birthday, Helmi 🎉</p>
       </div>
@@ -318,8 +318,8 @@ May all your wishes come true 🍀.</p>
       song: 'Ku Terima Bahagiamu — Jazmy Juma',
       audioSrc: './Ku%20Terima%20Bahagiamu%20-%20Jazmy%20Juma.mp3',
       photos: [
-        { src: './301685.jpeg', caption: '301685.jpeg' },
-        { src: './301683.jpeg', caption: '301683.jpeg' },
+        { src: './301685.jpeg', caption: 'Court moment 1' },
+        { src: './301683.jpeg', caption: 'Court moment 2' },
       ],
     };
 
@@ -410,13 +410,10 @@ May all your wishes come true 🍀.</p>
         img.onerror = null;
         img.src = makeFallback(photo.caption);
       };
-      const cap = document.createElement('p');
-      cap.className = 'font-serif italic text-lg text-[#2b211e] mt-2 px-1';
-      cap.textContent = photo.caption;
-      card.append(img, cap);
+      card.append(img);
       card.addEventListener('click', () => {
         lightboxImg.src = img.src;
-        lightboxCaption.textContent = photo.caption;
+        lightboxCaption.textContent = '';
         lightboxModal.classList.remove('hidden');
         lightboxModal.classList.add('flex');
       });
@@ -457,6 +454,49 @@ May all your wishes come true 🍀.</p>
     }
 
     const chimeNote = () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      const notes = [261.63, 329.63, 392.0, 493.88];
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045 * Number(volumeSlider.value || 0.55), audioCtx.currentTime + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.85);
+    };
+
+    const stopMusic = () => {
+      audio.pause();
+      clearInterval(chimeTimer);
+      chimeTimer = null;
+      isPlaying = false;
+      playBtn.textContent = '▶ Play Song';
+      audioStatus.textContent = useChime ? 'Paused · Ambient chime fallback.' : 'Paused · Ku Terima Bahagiamu - Jazmy Juma.mp3';
+    };
+
+    const startMusic = async () => {
+      audio.volume = Number(volumeSlider.value);
+      if (!useChime && audio.src) {
+        try {
+          await audio.play();
+          isPlaying = true;
+          playBtn.textContent = '❚❚ Pause';
+          audioStatus.textContent = 'Playing · Ku Terima Bahagiamu - Jazmy Juma.mp3';
+          return;
+        } catch {
+          useChime = true;
+        }
+      }
       chimeNote();
       chimeTimer = setInterval(chimeNote, 1900);
       isPlaying = true;
